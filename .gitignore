@@ -1,0 +1,21 @@
+# 模型权重与运行时缓存体积较大，不纳入版本库
+data/weights/
+data/cache/
+data/uploads/
+data/memoria.db
+data/memoria.db-wal
+data/memoria.db-shm
+reports/_ui_*.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
