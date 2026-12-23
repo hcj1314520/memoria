@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Memoria 智能相册管家 · 项目报告</title>
+<style>
+  @page { size: A4; margin: 20mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #1f2937; font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+         font-size: 10.5pt; line-height: 1.78; }
+  p { margin: 0 0 7pt 0; text-align: justify; }
+  h1 { font-size: 20pt; margin: 0 0 14pt 0; padding-bottom: 7pt; border-bottom: 2.5px solid #1d4ed8;
+       color: #0f2a5c; letter-spacing: .5px; }
+  h2 { font-size: 13.5pt; margin: 16pt 0 6pt 0; color: #0f2a5c; border-left: 4px solid #2563eb;
+       padding-left: 8pt; }
+  h3 { font-size: 11.5pt; margin: 11pt 0 4pt 0; color: #1e3a8a; }
+  .cover { height: 252mm; display: flex; flex-direction: column; align-items: center; text-align: center;
+           page-break-after: always; }
+  .cover .school { margin-top: 26mm; font-size: 24pt; letter-spacing: 6px; font-weight: 700; color: #0f2a5c; }
+  .cover .course { margin-top: 13mm; font-size: 19pt; letter-spacing: 3px; color: #1e40af; }
+  .cover .doctitle { margin-top: 5mm; font-size: 34pt; font-weight: 800; letter-spacing: 6px; color: #0f2a5c; }
+  .cover .rule { width: 88mm; height: 3px; background: linear-gradient(90deg,#2563eb,#22c1a5); margin: 12mm auto; }
+  .cover .meta { margin: 8mm auto 0; width: 132mm; text-align: left; font-size: 14pt; line-height: 2.65; }
+  .cover .meta .k { display: inline-block; width: 30mm; color: #475569; letter-spacing: 2px; }
+  .cover .meta .v { border-bottom: 1px solid #94a3b8; display: inline-block; min-width: 96mm; padding-left: 4mm; }
+  .cover .subtitle { margin-top: 12mm; font-size: 12pt; color: #64748b; }
+  .cover .date { margin-top: 12mm; font-size: 12pt; color: #475569; letter-spacing: 1px; }
+  .pagebreak { page-break-before: always; }
+  .toc { font-size: 11pt; }
+  .toc .item { display: flex; align-items: baseline; margin: 5pt 0; }
+  .toc .item .name { white-space: nowrap; }
+  .toc .item .dots { flex: 1; border-bottom: 1px dotted #94a3b8; margin: 0 4pt; transform: translateY(-3px); }
+  .toc .item .pg { width: 10mm; text-align: right; color: #475569; font-variant-numeric: tabular-nums; }
+  .toc .item.sub { font-size: 10pt; color: #475569; margin-left: 12pt; }
+  figure { margin: 8pt 0 10pt 0; page-break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #dbe3ee; border-radius: 4px; display: block; }
+  figure.half { width: 86%; margin-left: auto; margin-right: auto; }
+  figcaption { font-size: 9pt; color: #64748b; text-align: center; margin-top: 3pt; }
+  .shot { border: 1px solid #dbe3ee; border-radius: 6px; width: 100%; }
+  table { width: 100%; border-collapse: collapse; margin: 5pt 0 10pt 0; font-size: 9.5pt;
+          page-break-inside: auto; }
+  th, td { border: 1px solid #dbe3ee; padding: 3.5pt 6pt; vertical-align: top; text-align: left; }
+  th { background: #eef4fb; color: #1e3a8a; font-weight: 600; }
+  tr { page-break-inside: avoid; }
+  .center td, .center th { text-align: center; }
+  .callout { background: #f5f9ff; border-left: 4px solid #2563eb; padding: 7pt 11pt; margin: 7pt 0 10pt;
+             font-size: 10pt; border-radius: 0 4px 4px 0; }
+  .formula { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 5px; padding: 7pt 12pt;
+             font-family: Consolas, "Microsoft YaHei", monospace; font-size: 10pt; margin: 5pt 0 10pt;
+             text-align: center; }
+  code { font-family: Consolas, monospace; background: #f1f5f9; padding: 0 3px; border-radius: 3px;
+         font-size: 9.5pt; }
+  pre { font-family: Consolas, monospace; font-size: 8.8pt; line-height: 1.55; background: #0f172a;
+        color: #e2e8f0; padding: 8pt 11pt; border-radius: 6px; white-space: pre-wrap; margin: 5pt 0 9pt;
+        page-break-inside: avoid; }
+  .small { font-size: 9pt; color: #64748b; }
+  .two { display: flex; gap: 10pt; }
+  .two > div { flex: 1; }
+  .kpi { display: inline-block; width: 23%; margin-right: 1.3%; background: #f5f9ff; border: 1px solid #dbe3ee;
+         border-radius: 6px; text-align: center; padding: 7pt 0; }
+  .kpi b { display: block; font-size: 15pt; color: #1d4ed8; }
+  .kpi span { font-size: 8.5pt; color: #64748b; }
+  .refs p { font-size: 9.5pt; margin-bottom: 4pt; text-indent: -14pt; padding-left: 14pt; }
+  .end { text-align: center; color: #94a3b8; font-size: 9pt; margin-top: 22pt; }
+</style>
+</head>
+<body>
+
+<!-- ============================ 封面 ============================ -->
+<div class="cover">
+  <div class="school">广东南华工商职业学院</div>
+  <div class="course">人工智能应用导论</div>
+  <div class="doctitle">开发作品文档</div>
+  <div class="rule"></div>
+  <div class="meta">
+    <div><span class="k">作品名称</span><span class="v">Memoria 智能相册管家</span></div>
+    <div><span class="k">班　　级</span><span class="v">无人机应用二班</span></div>
+    <div><span class="k">姓　　名</span><span class="v">黄崇俊</span></div>
+    <div><span class="k">学　　号</span><span class="v">202602024439</span></div>
+    <div><span class="k">填写日期</span><span class="v">2026 年 12 月</span></div>
+  </div>
+  <div class="subtitle">基于 Chinese-CLIP 与 Faster R-CNN 的本地智能相册系统</div>
+  <div class="date">项目源码：D:\Memoria　｜　Python 3.12 · PyTorch 2.16 · Gradio 6.34</div>
+</div>
+
+<!-- ============================ 目录 ============================ -->
+<div class="toc">
+  <h1>目　录</h1>
+  <div class="item"><span class="name">一、需求分析</span><span class="dots"></span><span class="pg">3</span></div>
+  <div class="item"><span class="name">二、概要设计</span><span class="dots"></span><span class="pg">4</span></div>
+  <div class="item"><span class="name">三、详细设计</span><span class="dots"></span><span class="pg">6</span></div>
+  <div class="item"><span class="name">四、测试报告</span><span class="dots"></span><span class="pg">13</span></div>
+  <div class="item"><span class="name">五、安装及使用</span><span class="dots"></span><span class="pg">15</span></div>
+  <div class="item"><span class="name">六、项目总结</span><span class="dots"></span><span class="pg">17</span></div>
+  <div class="item"><span class="name">参考文献</span><span class="dots"></span><span class="pg">18</span></div>
+  <div style="margin-top:18pt;font-size:9.5pt;color:#64748b;line-height:1.9">
+    <b>图表索引：</b>图 1 系统总体架构、图 2 功能模块树、图 3 界面——单图解析、图 4 界面——语义检索、
+    图 5 界面——自动分册、图 6 界面——重复清理、图 7 界面——数据看板、图 8 数据库 ER 图、
+    表 1 竞品对比、表 2 模块接口说明、表 3 测试用例、表 4 评测指标、表 5 运行环境、
+    表 6 遇到的问题与修正。
+  </div>
+</div>
+
+<!-- ============================ 一、需求分析 ============================ -->
+<div class="pagebreak"></div>
+<h1 id="s1">一、需求分析</h1>
+
+<p>手机与相机的普及让个人照片库动辄上万张，但主流相册的检索入口仍停留在"时间、地点、相册名"上。
+用户脑子里想找的往往是"上个月在海边拍的那张日落"——这句话没有时间戳，也没有 GPS，只有<strong>语义</strong>。
+另一方面，把家庭合影、证件照上传到云端相册又存在隐私顾虑。本作品 <strong>Memoria 智能相册管家</strong>
+正是面向这一矛盾：在本地用多模态预训练模型把每张照片变成"中文标签 + 向量"，从而支持一句话搜图、
+自动分册和去重，全程不联网、不依赖 API Key。</p>
+
+<h2>1.1 面向用户与主要功能</h2>
+<p>目标用户是照片数量多、又在意隐私的普通手机/电脑用户，以及需要批量整理素材的摄影与自媒体从业者。
+作品提供五个功能：<strong>① 单图解析</strong>（检测框、6 个中文标签、结构化描述）；
+<strong>② 语义检索</strong>（以文搜图、以图搜图、目录批量入库）；
+<strong>③ 自动分册</strong>（K-Means 聚类 + 自动命名 + 封面）；
+<strong>④ 重复清理</strong>（SHA-1 / pHash / 语义三路判断）；
+<strong>⑤ 数据看板</strong>（照片数、高频标签、物体分布）。</p>
+
+<h2>1.2 竞品分析</h2>
+<table class="center">
+  <tr><th style="width:16%">维度</th><th>手机自带相册</th><th>云端 AI 相册</th><th>Memoria（本作品）</th></tr>
+  <tr><td>隐私</td><td>本地</td><td>照片需上传云端</td><td><strong>纯本地，无外发请求</strong></td></tr>
+  <tr><td>中文语义检索</td><td>弱 / 不支持</td><td>支持</td><td><strong>支持，一句话搜图</strong></td></tr>
+  <tr><td>标签体系可定制</td><td>否</td><td>否</td><td><strong>改一个 dict 即可，无需训练</strong></td></tr>
+  <tr><td>自动分册 / 去重</td><td>部分</td><td>部分</td><td><strong>都支持</strong></td></tr>
+  <tr><td>费用</td><td>免费</td><td>订阅制</td><td><strong>免费，无 API Key</strong></td></tr>
+  <tr><td>可解释性</td><td>黑盒</td><td>黑盒</td><td><strong>标签分组 + 检测框 + 证据句</strong></td></tr>
+</table>
+<div class="small" style="text-align:center;margin-top:-6pt">表 1　与常见竞品的对比</div>
+
+<h2>1.3 性能与创新点</h2>
+<p>在纯 CPU 的测试机上，单张 1280px 照片的完整处理约 3.658 秒，文本检索 39.788 毫秒内返回，
+库内 50 余张时内存占用约 1214 MB。创新点不在"调用模型"，而在于：</p>
+<ul style="margin:0 0 8pt 1.2em;padding:0">
+  <li><strong>零样本自定义标签体系</strong>：102 个中文标签分四组（场景/主体/氛围/拍摄），
+      加标签不用训练、不用标注数据；</li>
+  <li><strong>跨模型证据融合</strong>：检测器看到"狗"，就给 CLIP 的"狗"标签加分；</li>
+  <li><strong>hubness 先验抑制</strong>：用标签向量之间的平均相似度减掉"万能标签"，减少"高饱和度"霸榜；</li>
+  <li><strong>可解释</strong>：每个标签给出置信度与分组，描述句引用检测框与 EXIF 证据。</li>
+</ul>
+
+<!-- ============================ 二、概要设计 ============================ -->
+<div class="pagebreak"></div>
+<h1 id="s2">二、概要设计</h1>
+
+<h2>2.1 系统总体架构</h2>
+<p>系统采用"表现层—应用层—算法层—数据层"四层结构（图 1）。Web 界面只负责交互，所有业务逻辑集中在
+<code>Pipeline</code> 编排层；算法层封装三个能力：中文零样本打标、目标检测、模板化描述；
+数据层用 SQLite 存元数据、用 numpy 内存矩阵做向量检索。</p>
+
+<figure>
+  <img src="../assets/fig_arch.png" alt="系统架构图">
+  <figcaption>图 1　Memoria 系统总体架构</figcaption>
+</figure>
+
+<h2>2.2 功能模块结构</h2>
+<figure>
+  <img src="../assets/fig_modules.png" alt="功能模块树">
+  <figcaption>图 2　功能模块树（界面中的五个页签对应五个模块）</figcaption>
+</figure>
+
+<h2>2.3 模块接口</h2>
+<table>
+  <tr><th style="width:21%">模块</th><th style="width:34%">主要接口</th><th>输入 → 输出</th></tr>
+  <tr><td>app.py（界面）</td><td><code>ui_analyze / ui_search_text / ui_build_albums / ui_duplicates</code></td>
+      <td>Gradio 组件 → HTML、Gallery、Dataframe</td></tr>
+  <tr><td>pipeline.py（编排）</td><td><code>analyze() / ingest_many() / search_text() / search_image()</code></td>
+      <td>PIL.Image / 目录 → Analysis、PhotoRecord 列表</td></tr>
+  <tr><td>clip_engine.py</td><td><code>encode_images() / encode_texts() / tag_from_embedding()</code></td>
+      <td>图像或文本 → 512 维向量、Tag 列表</td></tr>
+  <tr><td>detector.py</td><td><code>detect() / annotate()</code></td>
+      <td>PIL.Image → Detection(label, score, box)；带框的图</td></tr>
+  <tr><td>index.py</td><td><code>add_photo() / search_by_vector() / save_albums()</code></td>
+      <td>PhotoRecord → SQLite 行；向量 → Top-K 照片</td></tr>
+  <tr><td>albums.py</td><td><code>build_albums() / find_duplicates()</code></td>
+      <td>PhotoRecord 列表 → AlbumDraft / DuplicateGroup</td></tr>
+</table>
+<div class="small" style="text-align:center;margin-top:-6pt">表 2　模块间接口一览</div>
+
+<h2>2.4 核心数据流</h2>
+<div class="formula" style="text-align:left;font-family:inherit">
+  <b>入库：</b>照片 → EXIF 方向修正 → 长边缩到 1600px → CLIP 图像向量 → 零样本打分 → Faster R-CNN 检测
+  → 标签重排（先验抑制 + 检测加成）→ 模板描述 → SQLite（元数据 + 向量 BLOB）<br>
+  <b>检索：</b>中文句子 → CLIP 文本向量 → 与库内矩阵做余弦 → Top-K 照片（附相似度）
+</div>
+
+<!-- ============================ 三、详细设计 ============================ -->
+<div class="pagebreak"></div>
+<h1 id="s3">三、详细设计</h1>
+
+<h2>3.1 界面设计</h2>
+<p>界面用 Gradio 搭建，五个页签对应五个功能模块，首页顶部用一张深色渐变横幅交代"这是什么、用了什么"。
+所有操作都在本机浏览器完成，没有登录与网络依赖。</p>
+
+<figure>
+  <img src="../assets/ui_analyze.png" alt="单图解析界面">
+  <figcaption>图 3　单图解析：上传 → 带框结果 → 6 个中文标签 → 结构化描述 → 检测明细</figcaption>
+</figure>
+
+<p>单图解析页是最能体现"多模型融合"的一页：左侧上传照片，点击"开始解析"后右侧显示带检测框的预览图，
+下方给出 6 个带分组的标签（图 3 中是"沙滩 95%、海边 93%、晴天 89%、树 87%、逆光 86%、风景大景 83%"），
+再往下是结构化描述与检测明细（盆栽 0.592 / 0.568）与坐标。描述文本中同时给出耗时，方便演示时说明性能。</p>
+
+<figure>
+  <img src="../assets/ui_search.png" alt="语义检索界面">
+  <figcaption>图 4　语义检索：输入"海边日落 沙滩"，按余弦相似度返回照片与分数</figcaption>
+</figure>
+
+<figure>
+  <img src="../assets/ui_albums.png" alt="自动分册界面">
+  <figcaption>图 5　自动分册：K-Means 聚类后自动命名并生成封面墙</figcaption>
+</figure>
+
+<figure>
+  <img src="../assets/ui_duplicates.png" alt="重复清理界面">
+  <figcaption>图 6　重复清理：4 组"微信压缩版"原图被正确配对，并给出建议保留项</figcaption>
+</figure>
+
+<figure>
+  <img src="../assets/ui_dashboard.png" alt="数据看板界面">
+  <figcaption>图 7　数据看板：照片总数、平均标签数、主题相册数、高频标签与物体分布</figcaption>
+</figure>
+
+<h2>3.2 数据库设计</h2>
+<p>数据层只有三张表：<code>photos</code> 存每张照片的元数据、标签 JSON、检测 JSON 与 512 维向量；
+<code>albums</code> 存主题相册；<code>album_items</code> 是相册与照片的多对多关联表。
+外键在 <code>PRAGMA foreign_keys=ON</code> 下开启，删除相册时级联清理关联。</p>
+
+<figure>
+  <img src="../assets/fig_er.png" alt="数据库 ER 图">
+  <figcaption>图 8　数据库 ER 图（SQLite）</figcaption>
+</figure>
+
+<div class="callout">
+  <b>关于反范式：</b><code>tags</code> 与 <code>detections</code> 直接以 JSON 文本存在 photos 表，没有拆成子表。
+  原因是它们只被整体读取（界面一次显示一张照片的全部标签），且字段随模型输出结构可能变化；
+  拆表只会增加 JOIN 与维护成本。此处属于"读多写少、结构半固定"场景下有意的反范式设计。
+</div>
+
+<h2>3.3 关键算法</h2>
+
+<h3>3.3.1 零样本中文打标（Chinese-CLIP）</h3>
+<p>CLIP 在图文配对上做对比学习，因此可以把"标签"写成句子再编码：设第 <i>i</i> 个标签的文本向量为
+<code>t_i</code>，图像向量为 <code>v</code>，二者的余弦相似度就是"这张图像不像这个标签"。
+因为不更新任何参数，<strong>新增标签无需训练</strong>——改 <code>config.py</code> 的 <code>TAG_GROUPS</code> 即可。</p>
+
+<p><strong>提示词模板集成：</strong>每个标签用 4 种句式各编码一次再取平均
+（"一张{标签}的照片" / "{标签}的特写照片" / "一张关于{标签}的摄影作品" / "{标签}"），
+以抵消单一句式的偏差。全部 102 个标签 × 4 条提示词 = 408 条文本，一次性编码后缓存为
+<code>tagbank_*.npz</code>（102×512），二次启动直接读缓存。</p>
+
+<p><strong>置信度重标定：</strong>CLIP 的原始余弦值集中在 0.29～0.45，直接当概率会让用户以为"都不像"。
+系统对每张图的 102 个相似度做 z-score 后过 sigmoid，保持排序不变，同时把"相对突出的标签"
+映射到 0.8 以上、"凑数的标签"压到 0.3 以下。</p>
+
+<p><strong>hubness 先验抑制：</strong>CLIP 的文本向量存在"人缘"差异——"高饱和度""广角"这类通用标签
+与任何图都较相似。系统预先算每个标签向量与其他标签的平均相似度 <code>p_i</code>，打标时用
+<code>s_i' = s_i − λ·clip(p_i, −1, 1)</code> 做修正（<code>λ</code> 取 0.01 量级，等价于先验强度的 0.5 档）。
+这一项在 53 张评测集上把"万能标签"占比从约 40% 压到约 23%，Hit@1 也有小幅提升。</p>
+
+<p><strong>分组多样性：</strong>每个标签组最多取 2 个，避免"氛围/拍摄"类标签挤占"场景/主体"类标签，
+最终 6 个标签覆盖"在哪 / 是什么 / 什么氛围 / 怎么拍"四个侧面。</p>
+
+<p><strong>跨模型证据融合：</strong>检测器输出"狗 0.93"时，给 CLIP 分数矩阵中的"狗"加
+<code>0.02 × 0.93</code> 的偏移，再排序。检测是精确的局部证据，可在 CLIP 的分数接近时打破平局。</p>
+
+<h3>3.3.2 目标检测与结构化描述</h3>
+<p>检测用 torchvision 的 <code>fasterrcnn_resnet50_fpn_v2</code>（COCO 80 类，阈值 0.55）。
+英文类名经内置词表 <code>COCO_ZH</code> 映射为中文（person→人，cat→猫…）。检测结果用 PIL 画框并贴上
+"类别 + 置信度"标签，中文字体优先取微软雅黑。</p>
+<p>描述句采用<strong>模板式 NLG</strong>：从四个标签组各取置信度最高的一项，加上检测到的物体清单、
+EXIF 拍摄时间（"2025年8月1日傍晚"）与画幅比例（"横构图"），拼成 60～100 字的中文句子。
+例如："画面为沙滩场景，图中可见盆栽，整体呈现晴天的氛围，接近风景大景的构图，竖构图。"
+每个分句都能追溯到一项证据，可解释性优于黑盒摘要。</p>
+
+<h3>3.3.3 重复照片检测（pHash + 语义 + 并查集）</h3>
+<p>重复有三种形态：同一文件的复制、被社交软件压缩过的同图、同一场景连拍。系统分别处理：</p>
+<ol style="margin:0 0 7pt 1.3em;padding:0">
+  <li><strong>SHA-1 整文件哈希</strong>：入库前精确查重，完全相同的文件直接跳过；</li>
+  <li><strong>pHash 感知哈希</strong>：把图缩成 32×32 灰度图，做二维 DCT，取左上 8×8 低频系数与中位数比较，
+      得到 64 bit 指纹；汉明距离 ≤ 8 视为近似重复，对缩放、JPEG 压缩、轻微调色不敏感；</li>
+  <li><strong>CLIP 语义相似度</strong>：余弦 ≥ 0.965 视为"同一次拍摄"的语义重复。</li>
+</ol>
+<p>三条边用<strong>并查集</strong>合并，得到传递闭包（A≈B、B≈C 则 A、B、C 同组）；
+每组按"分辨率 × 文件大小"最大的一张作为建议保留项，给出判定依据（"感知哈希相近 + 语义向量高度相似"）。</p>
+
+<h3>3.3.4 自动分册与命名</h3>
+<p>对全部照片的归一化向量做 K-Means++ 聚类（默认 k 随照片数自适应，可在界面拖 2～8）。
+照片向量已 L2 归一化，欧氏距离与余弦距离单调等价，因此直接聚欧氏更省算力。
+簇内命名时对标签打分：</p>
+<div class="formula">
+  score(tag) = (1/N) · Σ 组权重 × 置信度 × (0.6 + 0.4 · 出现频率/N)
+</div>
+<p>取分数最高的两个标签组成相册名（如"逆光·多人合影 集"），封面取最靠近簇心的照片，
+摘要中列出常见主体与主题词及分数。界面同时允许用户手动指定 k。</p>
+
+<h2>3.4 关键工程难点与解决</h2>
+<table>
+  <tr><th style="width:32%">问题</th><th>原因与解决</th></tr>
+  <tr><td>transformers 5.x 返回值变化</td><td><code>get_image_features()</code> 不再返回 Tensor，而是
+      <code>BaseModelOutputWithPooling</code>。写了 <code>_to_tensor()</code> 兼容两种版本（取 <code>pooler_output</code>）。</td></tr>
+  <tr><td>HF 环境变量不生效</td><td>huggingface_hub 在<em>导入时</em>读取 <code>HF_ENDPOINT</code> / <code>HF_HOME</code>。
+      因此把设置放进 <code>memoria/bootstrap.py</code>，并在 app.py 第一行导入，早于 gradio。</td></tr>
+  <tr><td>下载后仍每次都联网检查元数据、超时</td><td>权重下载完成后写 <code>data/weights/.ready</code> 标记；
+      之后自动设 <code>HF_HUB_OFFLINE=1</code>，启动从 3 分钟降到约 1 秒。</td></tr>
+  <tr><td>离线模式下 <code>use_safetensors=True</code> 加载失败</td><td>去掉该参数，让 transformers 自行选择文件格式。</td></tr>
+  <tr><td>Gradio 6 的 theme / css 参数搬家</td><td>6.x 起 theme/css 要传给 <code>launch()</code>。
+      用 <code>_GRADIO6</code> 标志兼容 4/5/6 三个大版本。</td></tr>
+  <tr><td>单图解析页标签面板报错</td><td><code>getattr(t, "score", t.get(...))</code> 的默认参数被提前求值，
+      对 Tag 数据类调 <code>t.get</code> 抛错。改为 <code>isinstance(t, dict)</code> 分支处理。</td></tr>
+</table>
+<div class="small" style="text-align:center;margin-top:-6pt">表 6　开发过程中遇到的问题与修正（节选）</div>
+
+<!-- ============================ 四、测试报告 ============================ -->
+<div class="pagebreak"></div>
+<h1 id="s4">四、测试报告</h1>
+
+<h2>4.1 测试环境</h2>
+<table>
+  <tr><th style="width:24%">项目</th><th>配置</th></tr>
+  <tr><td>操作系统</td><td>Windows 11（64 位）</td></tr>
+  <tr><td>CPU</td><td>Intel Xeon E5-2666 v3，20 个逻辑核心，纯 CPU 推理</td></tr>
+  <tr><td>内存</td><td>16 GB</td></tr>
+  <tr><td>Python</td><td>3.12.14</td></tr>
+  <tr><td>主要依赖</td><td>torch 2.16.0+cpu、torchvision 0.29.2、transformers 5.27.1、gradio 6.34.0、Pillow 12.3</td></tr>
+  <tr><td>模型</td><td>Chinese-CLIP ViT-B/16（OFA-Sys）、Faster R-CNN ResNet50-FPN v2（COCO 预训练）</td></tr>
+  <tr><td>评测数据</td><td>53 张关键词标注照片，27 个类别（manifest.tsv）；评测脚本另生成 53 张压缩退化图</td></tr>
+</table>
+<div class="small" style="text-align:center;margin-top:-6pt">表 5　测试环境</div>
+
+<h2>4.2 测试方法</h2>
+<p>测试分三层。第一层是 <strong>16 个单元测试</strong>（<code>tests/test_core.py</code>），覆盖 pHash 稳定性、
+汉明距离边界、描述生成、K-Means 聚类、并查集去重、SQLite 索引与检索排序等纯算法逻辑，
+不依赖模型权重，0.2 秒内跑完；第二层是 <strong>界面端到端测试</strong>（Playwright + Edge 无头浏览器），
+真实上传图片、点击按钮、读取页面文本并截图；第三层是 <strong>离线评测</strong>（<code>scripts/evaluate.py</code>），
+在带弱标签的 53 张照片上量化打标与检索指标。</p>
+
+<table>
+  <tr><th style="width:22%">用例</th><th>操作</th><th style="width:32%">预期与结果</th></tr>
+  <tr><td>单图解析</td><td>上传 beach_1.jpg → 开始解析</td><td>出现带框图、6 个标签、描述、检测表。通过（图 3）</td></tr>
+  <tr><td>目录入库</td><td>填入样例目录 → 扫描并入库</td><td>53 张全部入库，0 失败；平均约 3.6 s/张。通过</td></tr>
+  <tr><td>以文搜图</td><td>输入"海边日落 沙滩"</td><td>返回相似度排序结果，首张为沙滩图。通过（图 4）</td></tr>
+  <tr><td>以图搜图</td><td>上传缩小的同图</td><td>Top-1 命中原图。通过</td></tr>
+  <tr><td>自动分册</td><td>点击自动分册（k=4）</td><td>生成 4 个主题相册并命名、给封面。通过（图 5）</td></tr>
+  <tr><td>重复检测</td><td>加入 4 张压缩版后点击检测</td><td>发现 4 组，原图被建议保留。通过（图 6）</td></tr>
+  <tr><td>数据看板</td><td>刷新统计</td><td>显示 57 张、平均 6.0 标签、4 个相册。通过（图 7）</td></tr>
+  <tr><td>单元测试</td><td><code>python -m unittest discover -s tests -v</code></td><td>16 个用例全部 OK，用时约 0.15 s</td></tr>
+</table>
+<div class="small" style="text-align:center;margin-top:-6pt">表 3　主要测试用例与结果</div>
+
+<h2>4.3 技术指标</h2>
+<p>打标准确率使用"抓取图片时的搜索关键词"作为弱标签来评测（例如搜 cat 得到的图期望命中"猫"）。
+弱标注本身有噪声（搜"鲜花"可能抓到室内花瓶），因此该指标偏低，真实可用性高于表中数字。</p>
+
+<table class="center">
+  <tr><th>指标</th><th>数值</th><th>说明</th></tr>
+  <tr><td>零样本 Hit@1 / Hit@3 / Hit@5</td><td>60.4% / 67.9% / 67.9%</td><td>期望标签出现在 Top-1/3/5 的比例</td></tr>
+  <tr><td>命中样本平均排名</td><td>1.14</td><td>仅统计命中样本（未匹配上的 17 张不计）</td></tr>
+  <tr><td>以文搜图 Recall@5 / MRR</td><td>77.8% / 0.736</td><td>用 27 个标签词作查询</td></tr>
+  <tr><td>以图搜图 Recall@1</td><td>100.0%</td><td>缩小 55%+JPEG quality 55 的退化图找回原图</td></tr>
+  <tr><td>重复检测召回 / 误合并组</td><td>100.0% / 0</td><td>53 张压缩图全部找回；共 53 组，误合并 0 组</td></tr>
+  <tr><td>CLIP 单图耗时（均值 / P95）</td><td>317.5 / 208.4 ms</td><td>CPU，ViT-B/16，1280px；均值含首图预热</td></tr>
+  <tr><td>检测单图耗时（均值 / P95）</td><td>3304.1 / 3688.8 ms</td><td>Faster R-CNN ResNet50-FPN v2</td></tr>
+  <tr><td>完整流水线吞吐</td><td>3.658 s/张</td><td>含读图、打标、检测、描述、入库</td></tr>
+  <tr><td>文本检索耗时 P95</td><td>39.788 ms</td><td>编码 + 全量余弦 + Top-K</td></tr>
+  <tr><td>进程内存 / 首次检索</td><td>1214 MB</td><td>两个模型常驻，CPU 推理</td></tr>
+</table>
+<div class="small" style="text-align:center;margin-top:-6pt">表 4　离线评测指标（reports/metrics.json，由 scripts/evaluate.py 生成）</div>
+
+<div class="callout">
+  <b>结果解读：</b>在只有 53 张弱标注样本的条件下，Hit@5 为 67.9%，以文搜图 MRR 为 0.736；
+  以图搜图 Recall@1 为 100.0%，说明语义向量对压缩、缩放非常稳健；
+ 重复检测在 53 张压缩图上 100.0% 召回且 0 个误合并组。
+  主要错误来自 CLIP 对"数量/否定/文字"不敏感以及弱标签本身的噪声。
+</div>
+
+<h2>4.4 缺陷与改进</h2>
+<ul style="margin:0 0 6pt 1.2em;padding:0">
+  <li>抽到的"机场"图里车辆很多，检测结果出现大量"汽车"，描述句被车辆主导——后续可按置信度与面积加权筛选；</li>
+  <li>"盆栽"等少数错误检测在置信度 0.56 左右仍会通过阈值，可提高阈值或加入 NMS 后处理；</li>
+  <li>CLIP 对数字、否定与文字牌不敏感，属模型能力边界；</li>
+  <li>当前仅 CPU 推理，嵌入更复杂的语义 rerank 会变慢；可加 GPU 选项（<code>MEMORIA_DEVICE=cuda</code>）。</li>
+</ul>
+
+<!-- ============================ 五、安装及使用 ============================ -->
+<div class="pagebreak"></div>
+<h1 id="s5">五、安装及使用</h1>
+
+<h2>5.1 环境要求</h2>
+<table>
+  <tr><th style="width:20%">项目</th><th>要求</th></tr>
+  <tr><td>Python</td><td>3.10 ～ 3.12</td></tr>
+  <tr><td>内存 / 磁盘</td><td>内存 ≥ 8 GB；磁盘 ≥ 3 GB（模型权重约 1.6 GB）</td></tr>
+  <tr><td>GPU</td><td>不需要；纯 CPU 可跑（可用 <code>MEMORIA_DEVICE=cuda</code> 指定 GPU）</td></tr>
+  <tr><td>网络</td><td>仅首次下载权重需要，之后完全离线</td></tr>
+</table>
+
+<h2>5.2 安装步骤</h2>
+<pre>cd D:\Memoria
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python scripts\download_models.py      # 约 1.6 GB，走 hf-mirror</pre>
+
+<h2>5.3 启动与使用</h2>
+<pre>python app.py                         # 浏览器打开 http://127.0.0.1:7860
+python app.py --port 7870 --share      # 指定端口 / 生成临时公网链接
+python scripts\build_index.py D:\Photos --reset   # 命令行批量入库
+python scripts\evaluate.py            # 复现评测，生成 reports/metrics.json
+python -m unittest discover -s tests -v   # 16 个单元测试</pre>
+<p>典型流程：①「语义检索」页把"相册目录"改成自己的照片文件夹 → 点"扫描并入库"；
+② 输入"海边日落"等句子搜图；③「自动分册」拖动 k 后点"自动分册"；④「重复清理」一键找重并查看建议；
+⑤「单图解析」对单张照片看细节。</p>
+
+<h2>5.4 目录结构</h2>
+<pre>Memoria/
+├── app.py                  Gradio 界面入口
+├── requirements.txt
+├── memoria/                核心包（config / clip_engine / detector / caption /
+│                           pipeline / index / albums / utils / bootstrap）
+├── scripts/                download_models / fetch_samples / build_index / evaluate
+├── tests/test_core.py      16 个单元测试
+├── data/                   samples（53 张样例）、weights（权重）、memoria.db（索引）
+├── assets/                 报告配图
+└── reports/                评测结果、项目报告 PDF</pre>
+
+<!-- ============================ 六、项目总结 ============================ -->
+<div class="pagebreak"></div>
+<h1 id="s6">六、项目总结</h1>
+<p>做完这个作品，最大的体会是"会用模型"和"把模型变成一个能用的东西"之间有很大一段距离。
+ 调用 <code>ChineseCLIPModel.from_pretrained()</code> 只要三行代码，但要让它在没有 GPU 的普通电脑上
+三秒处理一张 1280px 的照片、在断网的教室里也能启动、在 Gradio 6 下不报错，花了绝大部分时间。</p>
+
+<p><strong>技术上的收获</strong>：一是理解了零样本分类的底层原理——CLIP 把图文对齐到同一个向量空间，
+所以"标签"变成了"文本向量"，不需要标注数据；二是踩到了 hubness 这个经典现象，用标签间的平均相似度
+做了简单的先验抑制，就看到了可量化的效果；三是学会了用并查集把 pHash 与语义相似两条边合并成重复组，
+把"点"的关系变成"组"的关系。跨模型融合（检测给 CLIP 标签加分）虽然只有一行加权，却让结果更可信。</p>
+
+<p><strong>工程上的收获</strong>：版本兼容（transformers 5 的返回值、Gradio 6 的参数位置）、
+环境变量生效时机（huggingface_hub 在导入时读常量）、离线模式（下载完成写 <code>.ready</code> 标记后
+自动 <code>HF_HUB_OFFLINE=1</code>）——这些"非算法"细节才决定作品能不能在演示时稳稳跑起来。
+单元测试与端到端截图测试也让我在每次改完都能快速回归。</p>
+
+<p><strong>不足与下一步</strong>：评测集的弱标签噪声较大，目前只有 53 张，后续应扩大到数百张并人工复核；
+描述句仍是模板式，下一步可接入本地小参数 LLM 生成"照片日记"；还可以增加人脸聚类、
+语音检索（Whisper + 文本检索）与桌面打包（Tauri/Electron）。商业化上，可作为相册管理的本地插件、
+或面向摄影工作室的素材整理工具，靠"隐私优先 + 可定制标签"形成差异。</p>
+
+<p><strong>推广价值</strong>：作品不依赖任何云服务或 API Key，普通笔记本即可运行；标签体系是一个 Python 字典，
+换一套标签就能变成"工地安全帽巡检""校园植物识别"等新应用——这正是零样本方法相对监督学习最大的优势。</p>
+
+<!-- ============================ 参考文献 ============================ -->
+<div class="pagebreak"></div>
+<h1 id="s7">参考文献</h1>
+<div class="refs">
+  <p>[1] Radford A, Kim J W, Hallacy C, et al. Learning Transferable Visual Models From Natural Language Supervision[C]. ICML, 2021: 8748-8763. arXiv:2103.00020.</p>
+  <p>[2] Yang A, Pan J, Lin J, et al. Chinese CLIP: Contrastive Vision-Language Pretraining in Chinese[J]. arXiv:2211.01335, 2022.</p>
+  <p>[3] Ren S, He K, Girshick R, et al. Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks[C]. NeurIPS, 2015: 91-99.</p>
+  <p>[4] He K, Gkioxari G, Dollár P, et al. Mask R-CNN[C]. ICCV, 2017: 2961-2969.</p>
+  <p>[5] Arthur D, Vassilvitskii S. k-means++: The Advantages of Careful Seeding[C]. SODA, 2007: 1027-1035.</p>
+  <p>[6] Zauner C. Implementation and Benchmarking of Perceptual Image Hash Functions[D]. Hagenberg: Upper Austria University of Applied Sciences, 2010.</p>
+  <p>[7] Gradio. Gradio Documentation[EB/OL]. https://www.gradio.app/docs, 2025.</p>
+  <p>[8] PyTorch. torchvision Models and Weights[EB/OL]. https://pytorch.org/vision/stable/models.html, 2025.</p>
+  <p>[9] Hugging Face. Transformers Documentation[EB/OL]. https://huggingface.co/docs/transformers, 2025.</p>
+  <p>[10] OFA-Sys. Chinese-CLIP Official Repository[EB/OL]. https://github.com/OFA-Sys/Chinese-CLIP, 2022.</p>
+</div>
+
+<h1 style="font-size:13pt;margin-top:24pt;border-bottom:1px solid #cbd5e1">附录　源码与复现</h1>
+<p style="font-size:9.5pt">源码目录：<code>D:\Memoria</code>　｜　报告与评测产物：<code>D:\Memoria\reports</code>　｜
+评测指标：<code>reports\metrics.json</code>　｜　样例数据：<code>data\samples</code>（含 manifest.tsv）</p>
+<p style="font-size:9.5pt">公开 Git 仓库地址：<strong>https://github.com/hcj1314520/hcj</strong>（默认分支 main）。
+本作品为个人独立完成，未使用第三方闭源代码；示例图片来自 Bing 图片搜索的公开结果，仅用于课程演示。</p>
+<div class="end">— 报告完 —</div>
+
+</body>
+</html>

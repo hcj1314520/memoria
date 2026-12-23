@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; color: #1f2937; }
+  .canvas { width: 1100px; padding: 24px 28px; background: #fff; }
+  .layer { border: 1px solid #dbe3ee; border-radius: 10px; padding: 12px 14px 14px; margin-bottom: 10px; position: relative; }
+  .layer .tag { position: absolute; left: -1px; top: -11px; background: #2563eb; color: #fff; font-size: 11px;
+                padding: 1px 9px; border-radius: 6px; letter-spacing: .5px; }
+  .layer.l1 { background: #f5f9ff; border-color: #cddffb; }
+  .layer.l2 { background: #f7fbf7; border-color: #cfe8d5; }
+  .layer.l3 { background: #fffdf5; border-color: #efe1b9; }
+  .layer.l4 { background: #faf7fd; border-color: #e2d5f2; }
+  .row { display: flex; gap: 10px; }
+  .box { flex: 1; background: #fff; border: 1px solid #d7dfe9; border-radius: 8px; padding: 9px 10px;
+         box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+  .box b { display: block; font-size: 13px; margin-bottom: 3px; }
+  .box span { font-size: 11px; color: #667085; line-height: 1.45; display: block; }
+  .box.blue { border-left: 3px solid #2563eb; }
+  .box.green { border-left: 3px solid #12a150; }
+  .box.amber { border-left: 3px solid #e0a113; }
+  .box.purple { border-left: 3px solid #7c3aed; }
+  .arrow { text-align: center; color: #94a3b8; font-size: 15px; line-height: 1; margin: -2px 0 4px; }
+  .note { font-size: 11px; color: #64748b; margin-top: 6px; }
+  /* 模块树 */
+  .tree { font-size: 12px; }
+  .root { display: inline-block; background: #1f2937; color: #fff; padding: 7px 16px; border-radius: 8px; font-size: 13px; }
+  .branches { display: flex; gap: 8px; margin-top: 22px; position: relative; }
+  .branches::before { content: ""; position: absolute; top: -12px; left: 10%; right: 10%; height: 1px; background: #cbd5e1; }
+  .branch { flex: 1; position: relative; }
+  .branch::before { content: ""; position: absolute; top: -12px; left: 50%; width: 1px; height: 12px; background: #cbd5e1; }
+  .branch > .head { background: #eef4ff; border: 1px solid #c9dbfa; color: #1e40af; border-radius: 7px;
+                    padding: 6px; text-align: center; font-weight: 600; font-size: 12px; }
+  .branch ul { list-style: none; margin-top: 8px; }
+  .branch li { background: #fbfcfe; border: 1px solid #e5eaf1; border-radius: 6px; padding: 5px 8px;
+               margin-bottom: 5px; color: #475467; font-size: 11px; }
+  /* ER */
+  .er { display: flex; align-items: flex-start; gap: 26px; position: relative; }
+  table { border-collapse: collapse; width: 268px; font-size: 11px; background: #fff; }
+  table caption { background: #1e293b; color: #fff; font-size: 12px; font-weight: 600; padding: 6px;
+                  border-radius: 7px 7px 0 0; }
+  td { border: 1px solid #e2e8f0; padding: 4px 7px; }
+  td.k { color: #b45309; font-weight: 600; }
+  td.t { color: #94a3b8; width: 84px; }
+  .rel { font-size: 11px; color: #475467; line-height: 1.7; }
+  .badge { display: inline-block; background: #eff6ff; color: #1d4ed8; border-radius: 4px; padding: 0 5px; font-size: 10px; }
+</style>
+</head>
+<body>
+
+<!-- 1. 架构图 -->
+<div class="canvas" id="arch">
+  <div class="layer l1">
+    <div class="tag">表现层</div>
+    <div class="row">
+      <div class="box blue"><b>Gradio Web 界面</b><span>单图解析 / 语义检索 / 自动分册 / 重复清理 / 数据看板</span></div>
+    </div>
+  </div>
+  <div class="arrow">▼</div>
+  <div class="layer l2">
+    <div class="tag">应用层</div>
+    <div class="row">
+      <div class="box green"><b>Pipeline 编排</b><span>analyze · ingest_many · search_text · search_image</span></div>
+      <div class="box green"><b>CLI 工具</b><span>build_index.py · evaluate.py</span></div>
+    </div>
+  </div>
+  <div class="arrow">▼</div>
+  <div class="layer l3">
+    <div class="tag">算法层</div>
+    <div class="row">
+      <div class="box amber"><b>ClipEngine</b><span>Chinese-CLIP ViT-B/16<br>零样本打标 · 文本/图像向量</span></div>
+      <div class="box amber"><b>Detector</b><span>Faster R-CNN<br>COCO 80 类目标检测</span></div>
+      <div class="box amber"><b>Caption</b><span>模板化结构化描述</span></div>
+      <div class="box amber"><b>Albums</b><span>K-Means++ 分册<br>并查集去重</span></div>
+    </div>
+  </div>
+  <div class="arrow">▼</div>
+  <div class="layer l4">
+    <div class="tag">数据层</div>
+    <div class="row">
+      <div class="box purple"><b>PhotoIndex</b><span>SQLite 元数据 + 内存向量矩阵</span></div>
+      <div class="box purple"><b>标签库缓存</b><span>tagbank_*.npz（102×512）</span></div>
+      <div class="box purple"><b>本地权重</b><span>data/weights（约 1.1 GB，离线）</span></div>
+    </div>
+    <div class="note">全部推理与索引均在本地完成，无网络请求、无 API Key</div>
+  </div>
+</div>
+
+<!-- 2. 功能模块 -->
+<div class="canvas" id="mod">
+  <div class="tree">
+    <div style="text-align:center"><span class="root">Memoria 智能相册管家</span></div>
+    <div class="branches">
+      <div class="branch"><div class="head">① 单图解析</div>
+        <ul><li>检测框标注</li><li>零样本中文标签</li><li>结构化描述</li><li>单张入库</li></ul></div>
+      <div class="branch"><div class="head">② 语义检索</div>
+        <ul><li>目录批量入库</li><li>以文搜图</li><li>以图搜图</li><li>相似度排序</li></ul></div>
+      <div class="branch"><div class="head">③ 自动分册</div>
+        <ul><li>K-Means 聚类</li><li>簇主题词提取</li><li>相册自动命名</li><li>封面选取</li></ul></div>
+      <div class="branch"><div class="head">④ 重复清理</div>
+        <ul><li>SHA-1 精确去重</li><li>pHash 近似去重</li><li>语义近似去重</li><li>保留建议</li></ul></div>
+      <div class="branch"><div class="head">⑤ 数据看板</div>
+        <ul><li>照片总量</li><li>高频标签</li><li>物体分布</li><li>存储占用</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. ER 图 -->
+<div class="canvas" id="er">
+  <div class="er">
+    <table>
+      <caption>photos（照片）</caption>
+      <tr><td class="k">PK id</td><td class="t">INTEGER</td></tr>
+      <tr><td>path</td><td class="t">TEXT UNIQUE</td></tr>
+      <tr><td>sha1</td><td class="t">TEXT UNIQUE</td></tr>
+      <tr><td>width / height</td><td class="t">INTEGER</td></tr>
+      <tr><td>filesize / mtime</td><td class="t">INTEGER / REAL</td></tr>
+      <tr><td>phash</td><td class="t">TEXT(16)</td></tr>
+      <tr><td>taken_at</td><td class="t">TEXT NULL</td></tr>
+      <tr><td>tags / detections</td><td class="t">TEXT(JSON)</td></tr>
+      <tr><td>caption</td><td class="t">TEXT</td></tr>
+      <tr><td>embedding</td><td class="t">BLOB 512×f32</td></tr>
+      <tr><td>created_at</td><td class="t">TEXT</td></tr>
+    </table>
+    <div style="padding-top:80px">
+      <div class="rel">
+        <div><span class="badge">1</span> ——— <span class="badge">N</span> albums.cover_photo → photos.id</div>
+        <div style="margin-top:14px"><span class="badge">1</span> ——— <span class="badge">N</span> album_items.album_id → albums.id</div>
+        <div style="margin-top:8px"><span class="badge">1</span> ——— <span class="badge">N</span> album_items.photo_id → photos.id</div>
+        <div style="margin-top:18px;color:#94a3b8">tags / detections 采用 JSON 列存储：<br>读多写少、结构随模型输出变化，<br>拆表收益低，属于有意的反范式设计。</div>
+      </div>
+    </div>
+    <table>
+      <caption>albums（主题相册）</caption>
+      <tr><td class="k">PK id</td><td class="t">INTEGER</td></tr>
+      <tr><td>name</td><td class="t">TEXT</td></tr>
+      <tr><td>summary</td><td class="t">TEXT</td></tr>
+      <tr><td class="k">FK cover_photo</td><td class="t">INTEGER</td></tr>
+      <tr><td>size</td><td class="t">INTEGER</td></tr>
+      <tr><td>created_at</td><td class="t">TEXT</td></tr>
+    </table>
+    <table>
+      <caption>album_items（相册-照片）</caption>
+      <tr><td class="k">PK FK album_id</td><td class="t">INTEGER</td></tr>
+      <tr><td class="k">PK FK photo_id</td><td class="t">INTEGER</td></tr>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>

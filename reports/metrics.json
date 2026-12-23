@@ -1,0 +1,40 @@
+{
+  "dataset": {
+    "images": 53,
+    "labels": 27
+  },
+  "tagging": {
+    "hit@1": 0.6038,
+    "hit@3": 0.6792,
+    "hit@5": 0.6792,
+    "miss": 17,
+    "mean_rank_hit": 1.14
+  },
+  "text_retrieval": {
+    "queries": 27,
+    "recall@5": 0.7778,
+    "mrr": 0.7356
+  },
+  "image_retrieval": {
+    "recall@1": 1.0,
+    "queries": 53
+  },
+  "duplicate": {
+    "groups": 53,
+    "degraded_queries": 53,
+    "correct_groups": 53,
+    "duplicate_recall": 1.0,
+    "false_merge_groups": 0
+  },
+  "performance": {
+    "clip_ms_mean": 317.5,
+    "clip_ms_p95": 208.4,
+    "detect_ms_mean": 3304.1,
+    "detect_ms_p95": 3688.8,
+    "total_ms_mean": 3630.1,
+    "pipeline_per_image_s": 3.658,
+    "text_query_ms_mean": 37.1,
+    "search_ms_p95": 39.788,
+    "rss_mb": 1214.0
+  }
+}
