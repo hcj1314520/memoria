@@ -6,7 +6,7 @@
 
 课程：人工智能应用导论 · 个人作品
 作者：黄崇俊（无人机应用二班，202602024439）
-仓库：https://github.com/hcj1314520/hcj
+仓库：https://github.com/hcj1314520/memoria
 
 ---
 
